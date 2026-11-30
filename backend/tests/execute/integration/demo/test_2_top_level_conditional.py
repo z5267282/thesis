@@ -244,12 +244,7 @@ def test_2_top_level_conditional():
                     "changed": False
                 }
             ],
-            "out": [
-                "i is 0\n",
-                "a special number!\n",
-                ":D\n",
-                "that's all folks\n"
-            ],
+            "out": ["i is 0\na special number!\n:D\nthat's all folks\n"],
             "path": None,
             "counters": [],
             "evalbox": [],

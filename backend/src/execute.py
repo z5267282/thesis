@@ -37,6 +37,9 @@ def trace_program(program: Callable) -> list[list[Line]]:
 
     fix_states(lines)
     # the last line needs the output after the program ends
+    #   - a ramification of this is that the last dataframe's output will be 
+    #     the entire raw string of buffered output (as opposed to string-diffed 
+    #     over consecutive lines)
     lines[-1][-1].output = [buffer.getvalue()]
     return lines
 
