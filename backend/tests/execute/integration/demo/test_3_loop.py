@@ -26,12 +26,10 @@ def test_3_loop():
             "curr": None,
             "vars": [],
             "out": [],
-            "path": {
-                "start": 0,
-                "rest": []
-            },
+            "path": None,
             "counters": [],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -60,7 +58,8 @@ def test_3_loop():
                 "rest": []
             },
             "counters": [],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -100,7 +99,8 @@ def test_3_loop():
             ],
             "evalbox": [
                 "0 < 2"
-            ]
+            ],
+            "call": None
         },
         {
             "code": [
@@ -143,7 +143,8 @@ def test_3_loop():
                     "denominator": 2
                 }
             ],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -178,7 +179,8 @@ def test_3_loop():
                 ]
             },
             "counters": [],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -201,16 +203,10 @@ def test_3_loop():
                     "changed": False
                 }
             ],
-            "out": [
-                "0\n",
-                "1\n",
-                "done\n"
-            ],
-            "path": {
-                "start": 0,
-                "rest": []
-            },
+            "out": ["0\n1\ndone\n"],
+            "path": None,
             "counters": [],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         }
     ]
