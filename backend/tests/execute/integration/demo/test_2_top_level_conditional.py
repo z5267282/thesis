@@ -35,12 +35,10 @@ def test_2_top_level_conditional():
             "curr": None,
             "vars": [],
             "out": [],
-            "path": {
-                "start": 0,
-                "rest": []
-            },
+            "path": None,
             "counters": [],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -79,7 +77,8 @@ def test_2_top_level_conditional():
                 ]
             },
             "counters": [],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -121,7 +120,8 @@ def test_2_top_level_conditional():
             "counters": [],
             "evalbox": [
                 "0 % 7 == 0"
-            ]
+            ],
+            "call": None
         },
         {
             "code": [
@@ -166,7 +166,8 @@ def test_2_top_level_conditional():
                 ]
             },
             "counters": [],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -213,7 +214,8 @@ def test_2_top_level_conditional():
                 ]
             },
             "counters": [],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -248,11 +250,9 @@ def test_2_top_level_conditional():
                 ":D\n",
                 "that's all folks\n"
             ],
-            "path": {
-                "start": 0,
-                "rest": []
-            },
+            "path": None,
             "counters": [],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         }
     ]
