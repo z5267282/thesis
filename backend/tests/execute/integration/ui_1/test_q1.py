@@ -30,12 +30,10 @@ def test_q1():
             "curr": None,
             "vars": [],
             "out": [],
-            "path": {
-                "start": 0,
-                "rest": []
-            },
+            "path": None,
             "counters": [],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -64,7 +62,8 @@ def test_q1():
                 "rest": []
             },
             "counters": [],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -104,7 +103,8 @@ def test_q1():
             ],
             "evalbox": [
                 "1 < 12345"
-            ]
+            ],
+            "call": None
         },
         {
             "code": [
@@ -153,7 +153,8 @@ def test_q1():
                     "denominator": 4737
                 }
             ],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -203,7 +204,8 @@ def test_q1():
                     "denominator": 4737
                 }
             ],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -243,7 +245,8 @@ def test_q1():
             ],
             "evalbox": [
                 "3011 < 12345"
-            ]
+            ],
+            "call": None
         },
         {
             "code": [
@@ -294,7 +297,8 @@ def test_q1():
             ],
             "evalbox": [
                 "3011 > 3000"
-            ]
+            ],
+            "call": None
         },
         {
             "code": [
@@ -344,7 +348,8 @@ def test_q1():
                     "denominator": 4737
                 }
             ],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -377,7 +382,8 @@ def test_q1():
                 ]
             },
             "counters": [],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -400,14 +406,10 @@ def test_q1():
                     "changed": False
                 }
             ],
-            "out": [
-                "that's all folks\n"
-            ],
-            "path": {
-                "start": 0,
-                "rest": []
-            },
+            "out": ["that's all folks\n"],
+            "path": None,
             "counters": [],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         }
     ]

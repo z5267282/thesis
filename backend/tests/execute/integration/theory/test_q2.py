@@ -50,12 +50,10 @@ def test_q2():
             "curr": None,
             "vars": [],
             "out": [],
-            "path": {
-                "start": 0,
-                "rest": []
-            },
+            "path": None,
             "counters": [],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -99,7 +97,8 @@ def test_q2():
                 ]
             },
             "counters": [],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -153,7 +152,8 @@ def test_q2():
             ],
             "evalbox": [
                 "14986230724609375000 % 2 == 0"
-            ]
+            ],
+            "call": None
         },
         {
             "code": [
@@ -210,7 +210,8 @@ def test_q2():
                     "denominator": 3
                 }
             ],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -255,7 +256,8 @@ def test_q2():
                 ]
             },
             "counters": [],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -318,7 +320,8 @@ def test_q2():
                 ]
             },
             "counters": [],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -391,7 +394,8 @@ def test_q2():
             ],
             "evalbox": [
                 "1873278840576171875 % 5 == 0"
-            ]
+            ],
+            "call": None
         },
         {
             "code": [
@@ -467,7 +471,8 @@ def test_q2():
                     "denominator": 12
                 }
             ],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -533,7 +538,8 @@ def test_q2():
             "counters": [],
             "evalbox": [
                 "not False"
-            ]
+            ],
+            "call": None
         },
         {
             "code": [
@@ -609,7 +615,8 @@ def test_q2():
             ],
             "evalbox": [
                 "7672950131 % 7 == 0"
-            ]
+            ],
+            "call": None
         },
         {
             "code": [
@@ -684,7 +691,8 @@ def test_q2():
                     "denominator": 8
                 }
             ],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -725,12 +733,10 @@ def test_q2():
                     "changed": False
                 }
             ],
-            "out": [],
-            "path": {
-                "start": 0,
-                "rest": []
-            },
+            "out": [""],
+            "path": None,
             "counters": [],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         }
     ]

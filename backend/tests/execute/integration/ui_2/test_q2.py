@@ -49,12 +49,10 @@ def test_q2():
             "curr": None,
             "vars": [],
             "out": [],
-            "path": {
-                "start": 0,
-                "rest": []
-            },
+            "path": None,
             "counters": [],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -103,7 +101,8 @@ def test_q2():
                 ]
             },
             "counters": [],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -162,7 +161,8 @@ def test_q2():
             ],
             "evalbox": [
                 "0 < 10000"
-            ]
+            ],
+            "call": None
         },
         {
             "code": [
@@ -242,7 +242,8 @@ def test_q2():
             ],
             "evalbox": [
                 "0 % 2 == 0 and 0 % 7 == 0"
-            ]
+            ],
+            "call": None
         },
         {
             "code": [
@@ -324,7 +325,8 @@ def test_q2():
                     "denominator": 281
                 }
             ],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -407,7 +409,8 @@ def test_q2():
                     "denominator": 281
                 }
             ],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -467,7 +470,8 @@ def test_q2():
             ],
             "evalbox": [
                 "33 < 10000"
-            ]
+            ],
+            "call": None
         },
         {
             "code": [
@@ -546,7 +550,8 @@ def test_q2():
                     "denominator": 281
                 }
             ],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -606,7 +611,8 @@ def test_q2():
             ],
             "evalbox": [
                 "65 < 10000"
-            ]
+            ],
+            "call": None
         },
         {
             "code": [
@@ -687,7 +693,8 @@ def test_q2():
             ],
             "evalbox": [
                 "65 % 3 and 65 % 7 and 65 * 65 > 4 * 65"
-            ]
+            ],
+            "call": None
         },
         {
             "code": [
@@ -770,7 +777,8 @@ def test_q2():
                     "denominator": 281
                 }
             ],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -854,7 +862,8 @@ def test_q2():
                     "denominator": 281
                 }
             ],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -945,7 +954,8 @@ def test_q2():
             ],
             "evalbox": [
                 "2079 < 10000"
-            ]
+            ],
+            "call": None
         },
         {
             "code": [
@@ -1057,7 +1067,8 @@ def test_q2():
             ],
             "evalbox": [
                 "2079 % 47 and 2079 > 2023"
-            ]
+            ],
+            "call": None
         },
         {
             "code": [
@@ -1171,7 +1182,8 @@ def test_q2():
                     "denominator": 281
                 }
             ],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -1286,7 +1298,8 @@ def test_q2():
                     "denominator": 281
                 }
             ],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -1584,7 +1597,8 @@ def test_q2():
                 ]
             },
             "counters": [],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -1623,262 +1637,10 @@ def test_q2():
                     "changed": False
                 }
             ],
-            "out": [
-                "some facts about the numbers up to 10000\n",
-                "fancy fourteen\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 47 after this year\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 47 after this year\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 47 after this year\n",
-                "a 47 after this year\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 47 after this year\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 47 after this year\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 47 after this year\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 47 after this year\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 47 after this year\n",
-                "a 47 after this year\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 47 after this year\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 47 after this year\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 47 after this year\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 47 after this year\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 47 after this year\n",
-                "a 47 after this year\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 47 after this year\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 47 after this year\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 47 after this year\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 47 after this year\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 47 after this year\n",
-                "a 47 after this year\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 47 after this year\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 47 after this year\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 47 after this year\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 47 after this year\n",
-                "a 47 after this year\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 47 after this year\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 47 after this year\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 47 after this year\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 47 after this year\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 47 after this year\n",
-                "a 47 after this year\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 47 after this year\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 47 after this year\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 47 after this year\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 47 after this year\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 47 after this year\n",
-                "a 47 after this year\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 47 after this year\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 47 after this year\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 47 after this year\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 47 after this year\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 47 after this year\n",
-                "a 47 after this year\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 47 after this year\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 47 after this year\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 47 after this year\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 47 after this year\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 47 after this year\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 47 after this year\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 47 after this year\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 47 after this year\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 47 after this year\n",
-                "a 47 after this year\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 47 after this year\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 47 after this year\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 47 after this year\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 47 after this year\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 47 after this year\n",
-                "a 47 after this year\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 47 after this year\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 47 after this year\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 47 after this year\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 47 after this year\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 47 after this year\n",
-                "a 47 after this year\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 47 after this year\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 47 after this year\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 47 after this year\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 47 after this year\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 47 after this year\n",
-                "a 47 after this year\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 47 after this year\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 47 after this year\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 47 after this year\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 47 after this year\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 47 after this year\n",
-                "a 47 after this year\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 47 after this year\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 47 after this year\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 47 after this year\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 47 after this year\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 47 after this year\n",
-                "a 47 after this year\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "a 47 after this year\n",
-                "a 21 whose square is larger than its quadruple\n",
-                "the end\n"
-            ],
-            "path": {
-                "start": 0,
-                "rest": []
-            },
+            "out": ["some facts about the numbers up to 10000\nfancy fourteen\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 47 after this year\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 47 after this year\na 21 whose square is larger than its quadruple\na 47 after this year\na 47 after this year\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 47 after this year\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 47 after this year\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 47 after this year\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 47 after this year\na 21 whose square is larger than its quadruple\na 47 after this year\na 47 after this year\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 47 after this year\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 47 after this year\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 47 after this year\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 47 after this year\na 21 whose square is larger than its quadruple\na 47 after this year\na 47 after this year\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 47 after this year\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 47 after this year\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 47 after this year\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 47 after this year\na 21 whose square is larger than its quadruple\na 47 after this year\na 47 after this year\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 47 after this year\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 47 after this year\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 47 after this year\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 47 after this year\na 47 after this year\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 47 after this year\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 47 after this year\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 47 after this year\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 47 after this year\na 21 whose square is larger than its quadruple\na 47 after this year\na 47 after this year\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 47 after this year\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 47 after this year\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 47 after this year\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 47 after this year\na 21 whose square is larger than its quadruple\na 47 after this year\na 47 after this year\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 47 after this year\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 47 after this year\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 47 after this year\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 47 after this year\na 21 whose square is larger than its quadruple\na 47 after this year\na 47 after this year\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 47 after this year\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 47 after this year\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 47 after this year\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 47 after this year\na 21 whose square is larger than its quadruple\na 47 after this year\na 21 whose square is larger than its quadruple\na 47 after this year\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 47 after this year\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 47 after this year\na 21 whose square is larger than its quadruple\na 47 after this year\na 47 after this year\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 47 after this year\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 47 after this year\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 47 after this year\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 47 after this year\na 21 whose square is larger than its quadruple\na 47 after this year\na 47 after this year\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 47 after this year\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 47 after this year\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 47 after this year\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 47 after this year\na 21 whose square is larger than its quadruple\na 47 after this year\na 47 after this year\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 47 after this year\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 47 after this year\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 47 after this year\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 47 after this year\na 21 whose square is larger than its quadruple\na 47 after this year\na 47 after this year\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 47 after this year\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 47 after this year\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 47 after this year\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 47 after this year\na 21 whose square is larger than its quadruple\na 47 after this year\na 47 after this year\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 47 after this year\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 47 after this year\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 47 after this year\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 47 after this year\na 21 whose square is larger than its quadruple\na 47 after this year\na 47 after this year\na 21 whose square is larger than its quadruple\na 21 whose square is larger than its quadruple\na 47 after this year\na 21 whose square is larger than its quadruple\nthe end\n"],
+            "path": None,
             "counters": [],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         }
     ]
