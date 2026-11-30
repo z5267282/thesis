@@ -56,13 +56,6 @@ class Line:
         """Extract the line numbers from a list of lines"""
         return [ line.line_no for line in lines ]
 
-    def fix_lag(self, output : list[str], variables : dict[str, Any]) -> None:
-        """Fix a line so that it has the right state.
-        This is based on the limitaton of sys.settrace which runs lines
-        as they are entered, not as they are left."""
-        self.output.extend(output)
-        self.variables.update(variables)
-
     def add_counter(
         self, iteration: int, total: int, while_: WhileBlock
     ) -> None:
