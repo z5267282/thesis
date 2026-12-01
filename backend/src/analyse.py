@@ -1,6 +1,6 @@
 from copy import copy, deepcopy
 
-from typing import cast, Type
+from typing import cast
 
 from line import Line
 from tree import Block, CodeBlock, IfBlock, ElifBlock, ElseBlock, WhileBlock, FunctionBlock

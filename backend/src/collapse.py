@@ -1,5 +1,4 @@
 from collections import OrderedDict
-from typing import Type
 
 from config import ELLIPSE, LEADING_SPACES
 from helper import uniq
@@ -19,29 +18,29 @@ def collapse(
         (line, False) for line in range(root.start, root.end + 1)
     )
 
-    graph : list[int] = Line.to_ints(line_graph)
-    prev  : list[int] = Line.to_ints(prev_context)
+    graph = Line.to_ints(line_graph)
+    prev = Line.to_ints(prev_context)
 
     root.show_lines(graph, show)
     root.show_lines(prev, show)
 
-    filtered : OrderedDict[int, bool] = uniq(show)
+    filtered = uniq(show)
 
     for line in line_graph:
         line.range_filter_counters(filtered)
 
     # index in filtered which corresponds to shown line i
-    indexed_lines: dict[int, int] = {
+    indexed_lines = {
         line: new for new, line in enumerate(filtered) if filtered[line]
     }
 
-    line_mapping : dict[int, Type[Block]] = root.map_lines()
-    code : list[str] = [
+    line_mapping = root.map_lines()
+    code = [
         parse_line(line, program) if shown \
         else parse_blank(line, line_mapping) \
         for line, shown in filtered.items()
     ]
-    lines: list[int | None] = [
+    lines = [
         line if shown else None for line, shown in filtered.items()
     ]
 
@@ -49,10 +48,10 @@ def collapse(
 
 
 def parse_line(line: int, program: OrderedDict[int, str]) -> str:
-    result: str = program[line][LEADING_SPACES:]
+    result = program[line][LEADING_SPACES:]
     return result[:-1] if result and result[-1] == '\n' else result
 
 
 def parse_blank(line: int, line_mapping: dict[int, Block]) -> str:
-    indent_level: int = line_mapping[line].indent_level
+    indent_level = line_mapping[line].indent_level
     return "{}{}".format(" " * (indent_level - LEADING_SPACES), ELLIPSE)

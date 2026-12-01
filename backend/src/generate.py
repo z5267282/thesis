@@ -1,6 +1,6 @@
 from collections import OrderedDict
 import re
-from typing import Any, Callable, Type
+from typing import Any, Callable
 
 from analyse import smart_trace_all
 from config import OFFSET
@@ -82,7 +82,7 @@ def generate_pre_dataframe(
 def construct_dataframes(
     program_code : OrderedDict[int, str], line_graphs : list[list[Line]],
     prev_context : list[Line], curr_context : list[Line],
-    root : BodyBlock, line_mapping : dict[int, Type[Block]],
+    root : BodyBlock, line_mapping : dict[int, Block],
     call_stack_size : int, top_level_start : int
 ):
     prev_vars : dict[str, Any] = {}
@@ -103,8 +103,8 @@ def construct_dataframes(
 def generate_dataframe(
     line_graph : list[Line], prev_context : list[Line],
     program_code : OrderedDict[int, str],
-    root : BodyBlock, line_mapping : dict[int, Type[Block]],
-    prev_vars : dict[str, Any], start : int | None
+    root : BodyBlock, line_mapping : dict[int, Block],
+    prev_vars : dict[str, Any], start : int 
 ):
     code, lines, path, indexed = collapse(line_graph, prev_context, program_code, root)
     curr : Line = line_graph[-1]

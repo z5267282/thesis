@@ -65,10 +65,7 @@ def iterate_until_and_parse_first_line(
 
 class NoCodeRunInProgramError(Exception):  # pragma: no cover
     def __init__(self):
-        super().__init__()
-
-    def __str__(self) -> str:
-        return "there was no runnable code in the program"
+        super().__init__("there was no runnable code in the program")
 
 
 def parse_first_line(
@@ -102,8 +99,16 @@ def parse_line(line: str, line_no: int,
         return FunctionBlock(line_no, indent_level, extract_function_name(line))
     return CodeBlock(line_no, indent_level)
 
+class FunctionSyntaxError(Exception): # pragma: no cover
+    def __init__(self):
+        super().__init__("function was not defined with correct syntax")
+
 def extract_function_name(line : str):
-    return re.search(r"def\s*([a-zA-Z_][a-zA-Z0-9_]*)\s*\(", line).group(1)
+    if lookup := re.search(r"def\s*([a-zA-Z_][a-zA-Z0-9_]*)\s*\(", line):
+        return lookup.group(1)
+
+    # we assume syntax is correct for handling functions
+    raise FunctionSyntaxError() # pragma: no cover
 
 def is_skipable(line : str):
     """check whether a line stripped of leading spaces is a comment or blank."""
