@@ -35,8 +35,8 @@ def test_on_while_line():
     line_mapping = root.map_lines()
     all_lines = trace_program(program)
     filtered, = smart_trace_all(line_mapping, all_lines)
-    line_graphs : list[list[Line]] = generate_graphs(filtered, line_mapping)
-    program_code : OrderedDict[int, str] = get_code_info(program)
+    line_graphs = generate_graphs(filtered, line_mapping)
+    program_code = get_code_info(program)
 
     assert line_graphs[:2] == [
         [Line(3)],
@@ -59,8 +59,8 @@ def test_inside_while():
     line_mapping = root.map_lines()
     all_lines  = trace_program(program)
     filtered, = smart_trace_all(line_mapping, all_lines)
-    line_graphs : list[list[Line]] = generate_graphs(filtered, line_mapping)
-    program_code : OrderedDict[int, str] = get_code_info(program)
+    line_graphs = generate_graphs(filtered, line_mapping)
+    program_code = get_code_info(program)
 
     assert line_graphs[:3] == [
         [Line(3)],

@@ -61,7 +61,7 @@ def test_same_counters():
 
     assert counter1 is not counter2
 
-    line_graphs : list[list[Line]] = generate_graphs(filtered, line_mapping)
+    line_graphs = generate_graphs(filtered, line_mapping)
 
     assert line_graphs == [
         [Line(3)],
