@@ -20,8 +20,8 @@ from tree import Block, BodyBlock
 from tree_parser import parse
 
 def test_2d_while():
-    root : BodyBlock = parse(program)
-    line_mapping : dict[int, Type[Block]] = root.map_lines()
+    root = parse(program)
+    line_mapping = root.map_lines()
     lines = trace_program(program)
     filtered, = smart_trace_all(line_mapping, lines)
     

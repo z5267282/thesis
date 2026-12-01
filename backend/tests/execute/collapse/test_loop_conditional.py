@@ -31,8 +31,8 @@ from tree import Block, BodyBlock
 from tree_parser import parse
 
 def test_on_while_line():
-    root : BodyBlock = parse(program)
-    line_mapping : dict[int, Type[Block]] = root.map_lines()
+    root = parse(program)
+    line_mapping = root.map_lines()
     all_lines = trace_program(program)
     filtered, = smart_trace_all(line_mapping, all_lines)
     line_graphs : list[list[Line]] = generate_graphs(filtered, line_mapping)
@@ -55,8 +55,8 @@ def test_on_while_line():
     assert counter.has_valid_range()
 
 def test_inside_while():
-    root : BodyBlock = parse(program)
-    line_mapping : dict[int, Type[Block]] = root.map_lines()
+    root = parse(program)
+    line_mapping = root.map_lines()
     all_lines  = trace_program(program)
     filtered, = smart_trace_all(line_mapping, all_lines)
     line_graphs : list[list[Line]] = generate_graphs(filtered, line_mapping)
