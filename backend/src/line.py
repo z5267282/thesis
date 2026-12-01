@@ -11,12 +11,12 @@ class Line:
     def __init__(self,
                  line_no : int, event : str="line",
                  variables : dict[str, Any] | None=None):
-        self.line_no   : int = line_no
-        self.output    : list[str] = []
+        self.line_no = line_no
+        self.output : list[str] = []
         self.variables : dict[str, Any] = variables if variables is not None else {}
         # counters are stored from least indented to most indented
         self.counters  : list[Counter] = []
-        self.event     : str = event
+        self.event = event
     
     def __repr__(self) -> str: # pragma: no cover
         """Return a simple representation to assist with debugging asserts."""
