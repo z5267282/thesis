@@ -3,20 +3,43 @@ from copy import copy, deepcopy
 from dataclasses import dataclass, field
 from io import StringIO
 import sys
-from types import FunctionType
+from types import FrameType, FunctionType
+from typing import Any, Callable
 
+from contextlib import contextmanager
 from helper import get_code_info, get_stripped_line
 from line import Line
 from stack import Stack
 from state import State
-from types import FrameType
-from typing import Any, Callable
+
+
+def trace_program(program: Callable) -> list[list[Line]]:
+    """Get the execution path of a program with state information at each line.
+    Return a list of contexts. Each context represents code run within a 
+    function, represented as a list of Line objects."""
+    tracer : Tracer = Tracer(get_code_info(program), program.__code__.co_filename)
+
+    with trace_and_restore(tracer):
+        program()
+
+    lines : list[list[Line]] = tracer.lines
+    fix_states(lines)
+    # the last line needs the output after the program ends
+    #   - a ramification of this is that the last dataframe's output will be 
+    #     the entire raw string of buffered output (as opposed to string-diffed 
+    #     over consecutive lines)
+    lines[-1][-1].output = [tracer.buffer.getvalue()]
+    return lines
 
 
 @dataclass
 class Tracer:
     """All of the state needed while tracing a program."""
     code    : OrderedDict[int, str]
+    # only frames from this file are traced
+    #   - sys.settrace is global, so without this we would also trace frames
+    #     such as contextlib's __exit__ that run while tracing is active
+    filename: str
     buffer  : StringIO = field(default_factory=StringIO)
     lines   : list[list[Line]] = field(default_factory=list)
     curr    : list[Line] = field(default_factory=list)
@@ -26,6 +49,9 @@ class Tracer:
     last    : Line | None = None
 
     def wrapper(self, frame : FrameType, event : str, arg : Any):
+        # returning None on a "call" event also disables tracing of that frame
+        if frame.f_code.co_filename != self.filename:
+            return None
         self.trace_line(frame, event, arg)
         return self.wrapper
 
@@ -72,27 +98,20 @@ class Tracer:
         self.last = line
 
 
-def trace_program(program: Callable) -> list[list[Line]]:
-    """Get the execution path of a program with state information at each line.
-    Return a list of contexts. Each context represents code run within a 
-    function, represented as a list of Line objects."""
-    tracer : Tracer = Tracer(get_code_info(program))
-
-    sys.stdout = tracer.buffer
+@contextmanager
+def trace_and_restore(tracer: Tracer):
+    """Allow for safe tracing in a with statement. Upon exiting the with, the 
+    previous output and tracer is restored."""
     old_trace = sys.gettrace()
+    old_stdout = sys.stdout
+    sys.stdout = tracer.buffer
     sys.settrace(tracer.wrapper)
-    program()
-    sys.settrace(old_trace)
-    sys.stdout = sys.__stdout__
+    try:
+        yield
+    finally:
+        sys.settrace(old_trace)
+        sys.stdout = old_stdout
 
-    lines : list[list[Line]] = tracer.lines
-    fix_states(lines)
-    # the last line needs the output after the program ends
-    #   - a ramification of this is that the last dataframe's output will be 
-    #     the entire raw string of buffered output (as opposed to string-diffed 
-    #     over consecutive lines)
-    lines[-1][-1].output = [tracer.buffer.getvalue()]
-    return lines
 
 def add_func_subsection(lines : list[list[Line]], curr : list[Line]):
     """Add a contiguous subsection of a execution within a function.
