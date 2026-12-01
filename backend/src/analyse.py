@@ -5,7 +5,8 @@ from typing import cast, Type
 from line import Line
 from tree import Block, CodeBlock, IfBlock, ElifBlock, ElseBlock, WhileBlock, FunctionBlock
 
-def smart_trace_all(line_mapping : dict[int, Type[Block]], lines : list[list[Line]]):
+
+def smart_trace_all(line_mapping : dict[int, Block], lines : list[list[Line]]):
     """Run smart trace on all contiguous function sections"""
     filtered : list[list[Line]] = []
     for i, curr in enumerate(lines):
@@ -79,6 +80,11 @@ def find_region(
     return region, i
 
 
+# these trace_[Block] functions should be overridden in Block
+# however this results in a circular import as both tree and analyse import Line
+# this is a makeshift solution for now
+
+
 def trace_code_block(lines: list[Line]) -> Line:
     """Return the end of a CodeBlock"""
     last: Line = lines[-1]
@@ -145,6 +151,7 @@ def trace_while(lines: list[Line], while_: WhileBlock) -> list[list[Line]]:
         paths.append(path)
 
     return paths
+
 
 def trace_function_call(lines : list[Line]):
     return lines[0], lines[1:]

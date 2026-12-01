@@ -20,15 +20,15 @@ from tree_parser import parse
 def generate_dataframes(program: Callable) -> list[DataFrame]:
     """Given a program, intelligently execute it and generate the necessary
     DataFrames to display execution"""
-    all_lines       : list[list[Line]] = trace_program(program)
+    all_lines = trace_program(program)
     # the first top-level line run is the second one after the trace
     # note that the first line in trace is the call to program()
-    top_level_start : int = all_lines[0][1].line_no
+    top_level_start = all_lines[0][1].line_no
 
-    root         : BodyBlock = parse(program)
-    line_mapping : dict[int, Type[Block]] = root.map_lines()
-    filtered     : list[list[Line]] = smart_trace_all(line_mapping, all_lines)
-    program_code : OrderedDict[int, str] = get_code_info(program)
+    root = parse(program)
+    line_mapping = root.map_lines()
+    filtered = smart_trace_all(line_mapping, all_lines)
+    program_code = get_code_info(program)
     # we manually take out the pre dataframe (ie. the call to program())
     # so manually genertate it here
     frames = [ generate_pre_dataframe(program_code, root) ]
