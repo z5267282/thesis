@@ -23,7 +23,7 @@ def test_simple():
     frame = DataFrame(
         code, lines,
         curr, State(l2.variables, curr=l2.variables), l2.output,
-        path, 0, l2.counters, evalbox, {}
+        path, 0, l2.counters, evalbox, None
     )
 
     assert frame.to_dict() == {
@@ -35,5 +35,5 @@ def test_simple():
         "path"     : {"start" : 0, "rest" : []},
         "counters" : [],
         "evalbox"  : evalbox,
-        "call"     : {}
+        "call"     : None
     }

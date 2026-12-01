@@ -24,7 +24,7 @@ def test_first_line():
     frame = DataFrame(
         code, lines,
         curr, State(variables, curr=variables),
-        output, path, 0, counters, evalbox, {}
+        output, path, 0, counters, evalbox, None
     )
     assert frame.to_dict() == {
         "code"     : [
@@ -39,5 +39,5 @@ def test_first_line():
         "path"     : {"start" : 0, "rest" : [1]},
         "counters" : counters,
         "evalbox"  : evalbox,
-        "call"     : {}
+        "call"     : None
     }

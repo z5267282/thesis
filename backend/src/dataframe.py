@@ -2,17 +2,17 @@ from copy import deepcopy
 from typing import Any
 
 from counter import Counter
+from function_call_info import FunctionCallInfo
 from state import State
 
 
 class DataFrame:
-    def __init__(
-        self,
-        code : list[str], lines : list[str], curr : int | None,
-        variables : State[dict[str, Any]], out : list[str],
-        path : list[int], start : int | None,
-        counters : list[Counter], evalbox : list[str], call : dict | None
-    ):
+    def __init__(self,
+                 code : list[str], lines : list[str], curr : int | None,
+                 variables : State[dict[str, Any]], out : list[str],
+                 path : list[int], start : int | None,
+                 counters : list[Counter], evalbox : list[str],
+                 call : FunctionCallInfo | None):
         self.code  : list[str] = deepcopy(code)
         self.lines : list[str] = deepcopy(lines)
         self.curr  : int | None = curr
@@ -31,7 +31,7 @@ class DataFrame:
         self.counters : list[Counter] = deepcopy(counters)
         self.evalbox  : list[str] = deepcopy(evalbox)
 
-        self.call : dict | None = call
+        self.call = call
     
     def to_dict(self):
         path = None if self.start is None else \
@@ -62,7 +62,7 @@ class DataFrame:
             "path"     : path,
             "counters" : counters,
             "evalbox"  : self.evalbox,
-            "call"     : self.call
+            "call"     : self.call.to_dict() if self.call else None
         }
     
     def transform_rest(self):
@@ -105,4 +105,4 @@ class DataFrame:
     def to_dicts(dataframes: list["DataFrame"]) -> list[dict[str, Any]]:
         """Convert each DataFrame in a list to a dictionary and return the
         list."""
-        return [d.to_dict() for d in dataframes]
+        return [ d.to_dict() for d in dataframes ]

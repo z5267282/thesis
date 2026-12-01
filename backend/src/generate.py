@@ -8,6 +8,7 @@ from collapse import collapse
 from dataframe import DataFrame
 from evaluate import evaluate
 from execute import trace_program
+from function_call_info import FunctionCallInfo
 from graph import generate_graphs
 from helper import get_code_info, get_stripped_line
 from line import Line
@@ -117,19 +118,13 @@ def generate_dataframe(
         )
     
     # where the last function call was
-    call : None | dict = None
+    call : FunctionCallInfo | None = None
     if prev_context:
         # the call line is the last one in the previous context
         src : int = indexed[prev_context[-1].line_no]
         # the start of the function is 
         dst : int = indexed[line_graph[0].line_no]
-        call = {
-            # where the function was called
-            "entry"  : src,
-            # the definition of the function
-            "target" : dst,
-            "return" : curr.event == "return"
-        }
+        call = FunctionCallInfo(src, dst, curr.event == "return")
 
     return DataFrame(
         code, adjust_lines(lines), indexed[curr_line],

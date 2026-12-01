@@ -15,7 +15,7 @@ def test_first_frame():
 
     code, lines, path, _ = collapse([], [], program_code, root)
     frame = DataFrame(
-        code, lines, None, State({}, curr={}), [], path, None, [], [], {}
+        code, lines, None, State({}, curr={}), [], path, None, [], [], None
     )
     print(path)
 
@@ -33,5 +33,5 @@ def test_first_frame():
         "path"     : None,
         "counters" : [],
         "evalbox"  : [] ,
-        "call"     : {}
+        "call"     : None 
     }

@@ -24,7 +24,7 @@ def test_to_dicts():
     frame = DataFrame(
         code, lines,
         curr, State(l4.variables, curr=l4.variables), l4.output,
-        path, 0, l4.counters, evalbox, {}
+        path, 0, l4.counters, evalbox, None
     )
 
     frames = DataFrame.to_dicts([frame])
@@ -53,6 +53,6 @@ def test_to_dicts():
             "path"     : {"start" : 0, "rest" : [2]},
             "counters" : [],
             "evalbox"  : evalbox,
-            "call"     : {}
+            "call"     : None
         }
     ]
