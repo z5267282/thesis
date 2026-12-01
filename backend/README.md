@@ -34,6 +34,13 @@ Coverage can be generated like so.
 ./cov
 ```
 
+By default, this also runs tests involving `execute` which are not included in
+test coverage. Add the following flag to prevent this.
+
+```sh
+./cov -n
+```
+
 #### Separate Execute Test Structure & Function Calls
 
 Tests are split by whether they involve `execute` (and subsequently

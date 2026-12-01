@@ -13,7 +13,7 @@ pytest \
     --cov-branch \
     --cov-config=.coveragerc # specify in here to remove src/execute.py from coverage
 
-[ "$1" = '-o' ] && exit 0
+[ "$1" = '-n' ] && exit 0
 
 ./test-execute
 

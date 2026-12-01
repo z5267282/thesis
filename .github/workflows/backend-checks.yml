@@ -28,7 +28,7 @@ jobs:
 
       - name: Run tests with coverage
         run: |
-          ./cov -o # run coverage without running execute tests
+          ./cov -n # run coverage without running execute tests
           python coverage/check_coverage.py
 
       - name: Check linting
