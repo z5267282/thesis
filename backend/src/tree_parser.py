@@ -1,6 +1,6 @@
 from collections import OrderedDict
 import re
-from typing import Callable, Type
+from typing import Callable
 
 import helper
 from stack import Stack

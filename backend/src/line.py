@@ -1,5 +1,4 @@
 from collections import OrderedDict
-from enum import Enum
 from typing import Any, Callable
 
 from counter import Counter
