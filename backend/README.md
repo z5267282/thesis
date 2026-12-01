@@ -41,6 +41,13 @@ test coverage. Add the following flag to prevent this.
 ./cov -n
 ```
 
+A helper script can be run afterwards to check on the commandline whether
+coverage sits at 100%.
+
+```sh
+python check_coverage.py
+```
+
 #### Separate Execute Test Structure & Function Calls
 
 Tests are split by whether they involve `execute` (and subsequently
@@ -49,7 +56,7 @@ Tests are split by whether they involve `execute` (and subsequently
 The test suite `tests/function_calls`, however does not make this
 distinguishment.
 
-### Test Linting
+#### Test Linting
 
 `lint/` contains shell scripts which perform linting checks on test files.
 
