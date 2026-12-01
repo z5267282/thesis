@@ -25,10 +25,13 @@ class Stack[T]:
         return len(self) == 0
 
     def peek(self) -> T:
-        """Retrive the top item without removing it.
-        Method according to the documentation here:
-        https://docs.python.org/3/library/collections.html#collections.deque"""
+        """Retrive the top item without removing it. Method according to the
+        documentation here https://docs.python.org/3/library/collections.html#collections.deque."""
         return self.items[-1]
+    
+    def peek_peek(self):
+        """Retrieve the second to the top stack item without popping any items"""
+        return self.items[-2]
 
     def pop(self) -> T:
         """Remove the top item and return it"""

@@ -47,12 +47,10 @@ def test_q1():
             "curr": None,
             "vars": [],
             "out": [],
-            "path": {
-                "start": 0,
-                "rest": []
-            },
+            "path": None,
             "counters": [],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -100,7 +98,8 @@ def test_q1():
                 ]
             },
             "counters": [],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -158,7 +157,8 @@ def test_q1():
             ],
             "evalbox": [
                 "0 + 1 + 2 <= 100000"
-            ]
+            ],
+            "call": None
         },
         {
             "code": [
@@ -254,7 +254,8 @@ def test_q1():
                     "denominator": 11
                 }
             ],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -353,7 +354,8 @@ def test_q1():
             ],
             "evalbox": [
                 "0 % 1 == 0"
-            ]
+            ],
+            "call": None
         },
         {
             "code": [
@@ -451,7 +453,8 @@ def test_q1():
                     "denominator": 11
                 }
             ],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -552,7 +555,8 @@ def test_q1():
             ],
             "evalbox": [
                 "2 * 0 < 1 * 23"
-            ]
+            ],
+            "call": None
         },
         {
             "code": [
@@ -657,7 +661,8 @@ def test_q1():
                     "denominator": 11
                 }
             ],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -770,7 +775,8 @@ def test_q1():
                     "denominator": 11
                 }
             ],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -845,7 +851,8 @@ def test_q1():
             ],
             "evalbox": [
                 "1 + 3 + 8 <= 100000"
-            ]
+            ],
+            "call": None
         },
         {
             "code": [
@@ -953,7 +960,8 @@ def test_q1():
                     "denominator": 11
                 }
             ],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -1064,7 +1072,8 @@ def test_q1():
             ],
             "evalbox": [
                 "8 * 1 < 3 * 23"
-            ]
+            ],
+            "call": None
         },
         {
             "code": [
@@ -1174,7 +1183,8 @@ def test_q1():
                     "denominator": 11
                 }
             ],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -1286,7 +1296,8 @@ def test_q1():
                     "denominator": 11
                 }
             ],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -1362,7 +1373,8 @@ def test_q1():
             ],
             "evalbox": [
                 "4 + 11 + 17 <= 100000"
-            ]
+            ],
+            "call": None
         },
         {
             "code": [
@@ -1471,7 +1483,8 @@ def test_q1():
                     "denominator": 11
                 }
             ],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -1583,7 +1596,8 @@ def test_q1():
             ],
             "evalbox": [
                 "(11 + 17) % 3 == 1"
-            ]
+            ],
+            "call": None
         },
         {
             "code": [
@@ -1694,7 +1708,8 @@ def test_q1():
                     "denominator": 11
                 }
             ],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -1808,7 +1823,8 @@ def test_q1():
             ],
             "evalbox": [
                 "17 * 4 < 11 * 23"
-            ]
+            ],
+            "call": None
         },
         {
             "code": [
@@ -1921,7 +1937,8 @@ def test_q1():
                     "denominator": 11
                 }
             ],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -2036,7 +2053,8 @@ def test_q1():
                     "denominator": 11
                 }
             ],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -2113,7 +2131,8 @@ def test_q1():
             ],
             "evalbox": [
                 "15 + 28 + 49 <= 100000"
-            ]
+            ],
+            "call": None
         },
         {
             "code": [
@@ -2223,7 +2242,8 @@ def test_q1():
                     "denominator": 11
                 }
             ],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -2336,7 +2356,8 @@ def test_q1():
             ],
             "evalbox": [
                 "(49 - 15) % 7 > 28 % 4"
-            ]
+            ],
+            "call": None
         },
         {
             "code": [
@@ -2450,7 +2471,8 @@ def test_q1():
                     "denominator": 11
                 }
             ],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -2565,7 +2587,8 @@ def test_q1():
                     "denominator": 11
                 }
             ],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -2683,7 +2706,8 @@ def test_q1():
                     "denominator": 11
                 }
             ],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -2803,7 +2827,8 @@ def test_q1():
                     "denominator": 11
                 }
             ],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -2881,7 +2906,8 @@ def test_q1():
             ],
             "evalbox": [
                 "43 + 77 + 120 <= 100000"
-            ]
+            ],
+            "call": None
         },
         {
             "code": [
@@ -2992,7 +3018,8 @@ def test_q1():
                     "denominator": 11
                 }
             ],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -3104,7 +3131,8 @@ def test_q1():
                     "denominator": 11
                 }
             ],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -3219,7 +3247,8 @@ def test_q1():
                     "denominator": 11
                 }
             ],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -3336,7 +3365,8 @@ def test_q1():
                     "denominator": 11
                 }
             ],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -3416,7 +3446,8 @@ def test_q1():
             ],
             "evalbox": [
                 "317 + 516 + 841 <= 100000"
-            ]
+            ],
+            "call": None
         },
         {
             "code": [
@@ -3529,7 +3560,8 @@ def test_q1():
                     "denominator": 11
                 }
             ],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -3645,7 +3677,8 @@ def test_q1():
             ],
             "evalbox": [
                 "(516 + 841) % 3 == 1"
-            ]
+            ],
+            "call": None
         },
         {
             "code": [
@@ -3760,7 +3793,8 @@ def test_q1():
                     "denominator": 11
                 }
             ],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -3878,7 +3912,8 @@ def test_q1():
             ],
             "evalbox": [
                 "317 % 5 == (516 + 841) % 5"
-            ]
+            ],
+            "call": None
         },
         {
             "code": [
@@ -3995,7 +4030,8 @@ def test_q1():
                     "denominator": 11
                 }
             ],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -4114,7 +4150,8 @@ def test_q1():
                     "denominator": 11
                 }
             ],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -4196,7 +4233,8 @@ def test_q1():
             ],
             "evalbox": [
                 "2190 + 3549 + 5741 <= 100000"
-            ]
+            ],
+            "call": None
         },
         {
             "code": [
@@ -4311,7 +4349,8 @@ def test_q1():
                     "denominator": 11
                 }
             ],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -4429,7 +4468,8 @@ def test_q1():
             ],
             "evalbox": [
                 "(5741 - 2190) % 7 > 3549 % 4"
-            ]
+            ],
+            "call": None
         },
         {
             "code": [
@@ -4548,7 +4588,8 @@ def test_q1():
                     "denominator": 11
                 }
             ],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -4670,7 +4711,8 @@ def test_q1():
             ],
             "evalbox": [
                 "2190 % 5 == (3549 + 5741) % 5"
-            ]
+            ],
+            "call": None
         },
         {
             "code": [
@@ -4791,7 +4833,8 @@ def test_q1():
                     "denominator": 11
                 }
             ],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -4914,7 +4957,8 @@ def test_q1():
                     "denominator": 11
                 }
             ],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -4991,7 +5035,8 @@ def test_q1():
                 ]
             },
             "counters": [],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -5046,25 +5091,10 @@ def test_q1():
                     "changed": False
                 }
             ],
-            "out": [
-                "choice : bubble inc.\n",
-                "choice : boat inc.\n",
-                "choice : fish inc.\n",
-                "choice : spider pty ltd.\n",
-                "choice : boat pty ltd.\n",
-                "choice : spider pty ltd.\n",
-                "choice : fish llc.\n",
-                "choice : boat pty ltd.\n",
-                "choice : spider llc.\n",
-                "choice : spider pty ltd.\n",
-                "choice : boat pty ltd.\n",
-                "that's all\n"
-            ],
-            "path": {
-                "start": 0,
-                "rest": []
-            },
+            "out": ["choice : bubble inc.\nchoice : boat inc.\nchoice : fish inc.\nchoice : spider pty ltd.\nchoice : boat pty ltd.\nchoice : spider pty ltd.\nchoice : fish llc.\nchoice : boat pty ltd.\nchoice : spider llc.\nchoice : spider pty ltd.\nchoice : boat pty ltd.\nthat's all\n"],
+            "path": None,
             "counters": [],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         }
     ]

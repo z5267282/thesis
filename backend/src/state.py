@@ -6,9 +6,9 @@ class State[T]():
         self.curr: T = curr
 
     def __eq__(self, other: object) -> bool:
-        if isinstance(other, State):
-            return self.prev == other.prev and self.curr == other.curr
-        return False
+        return isinstance(other, State) \
+            and self.prev == other.prev \
+            and self.curr == other.curr
 
     def __ne__(self, other: object) -> bool:
         return not self == other

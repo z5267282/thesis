@@ -1,3 +1,4 @@
+from dataclasses import dataclass, field
 from copy import deepcopy
 from typing import cast, Callable
 
@@ -18,11 +19,11 @@ def generate_graphs(
     ]
 
 
+@dataclass
 class While:
-    def __init__(self, node: WhileBlock, called: Line) -> None:
-        self.node: WhileBlock = node
-        self.called: Line = called
-        self.lines: list[Line] = []
+    node: WhileBlock
+    called: Line
+    lines: list[Line] = field(default_factory=list)
 
 
 def generate_ith_graph(

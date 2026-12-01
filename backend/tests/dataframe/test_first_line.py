@@ -20,11 +20,11 @@ def test_first_line():
     curr = 1
     counters = []
     output, evalbox = [], ["while 1 < 3"]
-    code, lines, path = collapse([Line(2), Line(3)], program_code, root)
+    code, lines, path, _ = collapse([Line(2), Line(3)], [], program_code, root)
     frame = DataFrame(
         code, lines,
         curr, State(variables, curr=variables),
-        output, path, counters, evalbox
+        output, path, 0, counters, evalbox, None
     )
     assert frame.to_dict() == {
         "code"     : [
@@ -36,8 +36,8 @@ def test_first_line():
         "curr"     : curr,
         "vars"     : [{"name" : "i", "value" : "0", "changed" : False}],
         "out"      : output,
-        # this should now be changed to not include 0 as the start
-        "path"     : {"start" : 0, "rest" : path[1:]},
+        "path"     : {"start" : 0, "rest" : [1]},
         "counters" : counters,
-        "evalbox"  : evalbox
+        "evalbox"  : evalbox,
+        "call"     : None
     }

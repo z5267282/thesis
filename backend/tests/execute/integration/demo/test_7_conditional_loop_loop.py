@@ -39,12 +39,10 @@ def test_7_conditional_loop_loop():
             "curr": None,
             "vars": [],
             "out": [],
-            "path": {
-                "start": 0,
-                "rest": []
-            },
+            "path": None,
             "counters": [],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -73,7 +71,8 @@ def test_7_conditional_loop_loop():
                 "rest": []
             },
             "counters": [],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -113,7 +112,8 @@ def test_7_conditional_loop_loop():
             ],
             "evalbox": [
                 "0 < 4"
-            ]
+            ],
+            "call": None
         },
         {
             "code": [
@@ -162,7 +162,8 @@ def test_7_conditional_loop_loop():
             ],
             "evalbox": [
                 "0 == 0"
-            ]
+            ],
+            "call": None
         },
         {
             "code": [
@@ -228,7 +229,8 @@ def test_7_conditional_loop_loop():
                     "denominator": 4
                 }
             ],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -303,7 +305,8 @@ def test_7_conditional_loop_loop():
             ],
             "evalbox": [
                 "0 >= 0"
-            ]
+            ],
+            "call": None
         },
         {
             "code": [
@@ -379,7 +382,8 @@ def test_7_conditional_loop_loop():
                     "denominator": 1
                 }
             ],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -448,7 +452,8 @@ def test_7_conditional_loop_loop():
                     "denominator": 4
                 }
             ],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -518,7 +523,8 @@ def test_7_conditional_loop_loop():
                     "denominator": 4
                 }
             ],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -570,7 +576,8 @@ def test_7_conditional_loop_loop():
             ],
             "evalbox": [
                 "1 < 4"
-            ]
+            ],
+            "call": None
         },
         {
             "code": [
@@ -629,7 +636,8 @@ def test_7_conditional_loop_loop():
                     "denominator": 4
                 }
             ],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -681,7 +689,8 @@ def test_7_conditional_loop_loop():
             ],
             "evalbox": [
                 "2 < 4"
-            ]
+            ],
+            "call": None
         },
         {
             "code": [
@@ -742,7 +751,8 @@ def test_7_conditional_loop_loop():
             ],
             "evalbox": [
                 "2 == 2"
-            ]
+            ],
+            "call": None
         },
         {
             "code": [
@@ -810,7 +820,8 @@ def test_7_conditional_loop_loop():
                     "denominator": 4
                 }
             ],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -887,7 +898,8 @@ def test_7_conditional_loop_loop():
             ],
             "evalbox": [
                 "0 <= 2"
-            ]
+            ],
+            "call": None
         },
         {
             "code": [
@@ -965,7 +977,8 @@ def test_7_conditional_loop_loop():
                     "denominator": 3
                 }
             ],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -1035,7 +1048,8 @@ def test_7_conditional_loop_loop():
                     "denominator": 4
                 }
             ],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -1106,7 +1120,8 @@ def test_7_conditional_loop_loop():
                     "denominator": 4
                 }
             ],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -1151,7 +1166,8 @@ def test_7_conditional_loop_loop():
                 ]
             },
             "counters": [],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -1184,16 +1200,10 @@ def test_7_conditional_loop_loop():
                     "changed": False
                 }
             ],
-            "out": [
-                " 0\n",
-                " 0 1 2\n",
-                "the end!\n"
-            ],
-            "path": {
-                "start": 0,
-                "rest": []
-            },
+            "out": [" 0\n 0 1 2\nthe end!\n"],
+            "path": None,
             "counters": [],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         }
     ]

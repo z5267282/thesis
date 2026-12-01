@@ -13,12 +13,11 @@ def test_first_frame():
     root = parse(program)
     program_code = get_code_info(program)
 
-    curr = None
-    evalbox = []
-    code, lines, path = collapse([], program_code, root)
+    code, lines, path, _ = collapse([], [], program_code, root)
     frame = DataFrame(
-        code, lines, curr, State({}, curr={}), [], path, [], evalbox
+        code, lines, None, State({}, curr={}), [], path, None, [], [], None
     )
+    print(path)
 
     assert frame.to_dict() == {
         "code"     : [
@@ -27,10 +26,12 @@ def test_first_frame():
             "print(f\"{name} has {money} dollars\")"
         ],
         "lines"    : [2, 3, 4],
-        "curr"     : curr,
+        "curr"     : None,
         "vars"     : [],
         "out"      : [],
-        "path"     : {"rest" : [], "start" : 0},
+        # the first dataframe has no previously traced lines
+        "path"     : None,
         "counters" : [],
-        "evalbox"  : evalbox
+        "evalbox"  : [] ,
+        "call"     : None 
     }

@@ -20,11 +20,11 @@ def test_to_dicts():
 
     curr = 2
     evalbox = []
-    code, lines, path = collapse([l4], program_code, root)
+    code, lines, path, _ = collapse([l4], [], program_code, root)
     frame = DataFrame(
         code, lines,
         curr, State(l4.variables, curr=l4.variables), l4.output,
-        path, l4.counters, evalbox
+        path, 0, l4.counters, evalbox, None
     )
 
     frames = DataFrame.to_dicts([frame])
@@ -50,8 +50,9 @@ def test_to_dicts():
                 }
             ],
             "out"      : l4.output,
-            "path"     : {"rest" : [2], "start" : 0},
+            "path"     : {"start" : 0, "rest" : [2]},
             "counters" : [],
-            "evalbox"  : evalbox
+            "evalbox"  : evalbox,
+            "call"     : None
         }
     ]

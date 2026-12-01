@@ -32,12 +32,10 @@ def test_5_loop_loop():
             "curr": None,
             "vars": [],
             "out": [],
-            "path": {
-                "start": 0,
-                "rest": []
-            },
+            "path": None,
             "counters": [],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -66,7 +64,8 @@ def test_5_loop_loop():
                 "rest": []
             },
             "counters": [],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -106,7 +105,8 @@ def test_5_loop_loop():
             ],
             "evalbox": [
                 "0 < 5"
-            ]
+            ],
+            "call": None
         },
         {
             "code": [
@@ -165,7 +165,8 @@ def test_5_loop_loop():
                     "denominator": 5
                 }
             ],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -233,7 +234,8 @@ def test_5_loop_loop():
             ],
             "evalbox": [
                 "0 <= 0"
-            ]
+            ],
+            "call": None
         },
         {
             "code": [
@@ -304,7 +306,8 @@ def test_5_loop_loop():
                     "denominator": 1
                 }
             ],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -366,7 +369,8 @@ def test_5_loop_loop():
                     "denominator": 5
                 }
             ],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -414,7 +418,8 @@ def test_5_loop_loop():
                 ]
             },
             "counters": [],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         },
         {
             "code": [
@@ -447,19 +452,10 @@ def test_5_loop_loop():
                     "changed": False
                 }
             ],
-            "out": [
-                "X\n",
-                "XX\n",
-                "XXX\n",
-                "XXXX\n",
-                "XXXXX\n",
-                "end!\n"
-            ],
-            "path": {
-                "start": 0,
-                "rest": []
-            },
+            "out": ["X\nXX\nXXX\nXXXX\nXXXXX\nend!\n"],
+            "path": None,
             "counters": [],
-            "evalbox": []
+            "evalbox": [],
+            "call": None
         }
     ]
