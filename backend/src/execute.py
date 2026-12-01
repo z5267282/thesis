@@ -79,9 +79,10 @@ def trace_program(program: Callable) -> list[list[Line]]:
     tracer : Tracer = Tracer(get_code_info(program))
 
     sys.stdout = tracer.buffer
+    old_trace = sys.gettrace()
     sys.settrace(tracer.wrapper)
     program()
-    sys.settrace(None)
+    sys.settrace(old_trace)
     sys.stdout = sys.__stdout__
 
     lines : list[list[Line]] = tracer.lines

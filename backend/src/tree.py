@@ -17,9 +17,6 @@ class Block():
             self.__class__.__name__, self.start, self.end
         )
     
-    def __repr__(self):
-        return str(self)
-
     # this has to be any because it's impossible to type annotate the
     # recursive sub-dictionaries of body blocks
     def to_dict(self) -> dict[str, Any]:
