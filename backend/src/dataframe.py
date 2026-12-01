@@ -81,11 +81,12 @@ class DataFrame:
     def generate_rest(self) -> list[int]:
         """Generate the remaining path ensuring that it does not start with 0.
         Note, it should have already generated properly from collapse()"""
-        if not self.path:
-            return []
-
-        # possible for the first frame to be also the first line
-        # eg. a code block starting and ending at line 1
+        # there must always be at least one line in the initial path from
+        # collapse()
+        #   - this is because a program must always have at least one line
+        #     in its line graph and rest is based off this graph
+        #   - possible for the first frame to be also the first line eg. a code 
+        #     block starting and ending at line 1
         if self.path[0] == self.start:
             return self.path[1:]
 
