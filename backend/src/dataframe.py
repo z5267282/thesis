@@ -13,23 +13,23 @@ class DataFrame:
                  path : list[int], start : int | None,
                  counters : list[Counter], evalbox : list[str],
                  call : FunctionCallInfo | None):
-        self.code  : list[str] = deepcopy(code)
-        self.lines : list[str] = deepcopy(lines)
-        self.curr  : int | None = curr
+        self.code = deepcopy(code)
+        self.lines = deepcopy(lines)
+        self.curr = curr
 
         # variables from the previous and current DataFrame
-        self.variables: State[dict[str, Any]] = variables
+        self.variables = variables
 
-        self.out: list[str] = deepcopy(out)
+        self.out = deepcopy(out)
 
-        self.path: list[int] = deepcopy(path)
-        self.counters: list[Counter] = deepcopy(counters)
-        self.evalbox: list[str] = deepcopy(evalbox)
+        self.path = deepcopy(path)
+        self.counters = deepcopy(counters)
+        self.evalbox = deepcopy(evalbox)
 
-        self.start    : int | None = start
-        self.path     : list[int] = deepcopy(path)
-        self.counters : list[Counter] = deepcopy(counters)
-        self.evalbox  : list[str] = deepcopy(evalbox)
+        self.start = start
+        self.path = deepcopy(path)
+        self.counters = deepcopy(counters)
+        self.evalbox = deepcopy(evalbox)
 
         self.call = call
     

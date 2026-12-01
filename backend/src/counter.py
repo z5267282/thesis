@@ -1,19 +1,18 @@
 from collections import OrderedDict
+from dataclasses import dataclass
 
 from tree import WhileBlock
 
 
+@dataclass
 class Counter:
     """A dataclass to store counter information"""
 
-    def __init__(
-        self, iteration: int, total: int, while_: WhileBlock
-    ) -> None:
-        self.iteration: int = iteration
-        self.total: int = total
-        self.while_: WhileBlock = while_
-        self.start: int | None = None
-        self.end: int | None = None
+    iteration: int 
+    total: int 
+    while_: WhileBlock
+    start: int | None = None
+    end: int | None = None
 
     def __str__(self) -> str:
         return f"({self.iteration}/{self.total}) : {self.while_}"
