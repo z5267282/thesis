@@ -53,7 +53,7 @@ def test_nested_path():
         # elif taken
         [Counter(9, 10, outer_while)], [Counter(9, 10, outer_while)], [Counter(9, 10, outer_while)],
             # inner while
-            [Counter(9, 10, inner_while), Counter(1, 4, inner_while)], [Counter(9, 10, inner_while), Counter(1, 4, inner_while)],
+            [Counter(9, 10, outer_while), Counter(1, 4, inner_while)], [Counter(9, 10, outer_while), Counter(1, 4, inner_while)],
         # end of elif
         [Counter(9, 10, outer_while)],
         []

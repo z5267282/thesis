@@ -47,3 +47,14 @@ def test_different_type():
     c2 = 42
 
     assert c1 != c2
+
+def test_ne_different_while():
+    w1 = WhileBlock(3, 7)
+    w1.end = 10
+    c1 = Counter(4, 15, w1)
+
+    w2 = WhileBlock(20, 30)
+    w2.end = 10
+    c2 = Counter(4, 15, w2)
+
+    assert c1 != c2

@@ -18,12 +18,13 @@ class Counter:
         return f"({self.iteration}/{self.total}) : {self.while_}"
 
     def __repr__(self) -> str: # pragma: no cover
-        return f"iter={self.iteration},total={self.total}"
+        return f"iter={self.iteration},total={self.total},while={self.while_}"
 
     def __eq__(self, other: object) -> bool:
         return isinstance(other, Counter) \
             and self.iteration == other.iteration \
-            and self.total == other.total
+            and self.total == other.total \
+            and self.while_ == other.while_
 
     def __ne__(self, other: object) -> bool:
         return not self == other

@@ -104,6 +104,17 @@ class ConditionalBlock(BodyBlock):
 
 
 class WhileBlock(ConditionalBlock):
+    def __eq__(self, other: object) -> bool:
+        """Intended to give more accurate equality comparisons for Counter 
+        objects"""
+        return isinstance(other, WhileBlock) \
+            and self.start == other.start \
+            and self.end == other.end
+    
+    def __repr__(self) -> str: # pragma: no cover
+        """To assist debugging with Counter objects"""
+        return f"start={self.start},end={self.end}"
+
     def show_lines(
         self, graph: list[int], show: OrderedDict[int, bool]
     ) -> None:
