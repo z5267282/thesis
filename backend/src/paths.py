@@ -2,8 +2,8 @@ import os
 
 
 class Paths:
-    """A dataclass to store necessary paths.
-    Note that these are relative from the backend folder."""
+    """A dataclass to store necessary paths. Note that these are relative from 
+    the backend folder."""
 
     # note we use properties so that type hints work
 
