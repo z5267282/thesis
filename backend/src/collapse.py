@@ -36,8 +36,8 @@ def collapse(
 
     line_mapping = root.map_lines()
     code = [
-        parse_line(line, program) if shown \
-        else parse_blank(line, line_mapping) \
+        _parse_line(line, program) if shown \
+        else _parse_blank(line, line_mapping) \
         for line, shown in filtered.items()
     ]
     lines = [
@@ -47,11 +47,11 @@ def collapse(
     return code, lines, [ indexed_lines[g] for g in graph ], indexed_lines
 
 
-def parse_line(line: int, program: OrderedDict[int, str]) -> str:
+def _parse_line(line: int, program: OrderedDict[int, str]) -> str:
     result = program[line][LEADING_SPACES:]
     return result[:-1] if result and result[-1] == '\n' else result
 
 
-def parse_blank(line: int, line_mapping: dict[int, Block]) -> str:
+def _parse_blank(line: int, line_mapping: dict[int, Block]) -> str:
     indent_level = line_mapping[line].indent_level
     return "{}{}".format(" " * (indent_level - LEADING_SPACES), ELLIPSE)

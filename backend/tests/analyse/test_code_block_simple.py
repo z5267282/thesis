@@ -1,4 +1,4 @@
-from analyse import smart_trace
+from analyse import smart_trace_all
 from line import Line
 from tree_parser import parse
 
@@ -28,6 +28,8 @@ def test_code_block_simple():
     l4.variables = {"city": "Sydney"}
     l4.output = ["hello", "what a wonderful day it is", "in Sydney"]
 
-    lines = [l1, l2, l3, l4]
+    # program() is defined on line 5 of this file
+    lines = [[Line(5, "call"), l1, l2, l3, l4]]
 
-    assert smart_trace(line_mapping, lines) == [l4]
+    filtered, = smart_trace_all(line_mapping, lines)
+    assert filtered == [l4]

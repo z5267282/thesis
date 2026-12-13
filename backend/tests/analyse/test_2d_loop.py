@@ -7,13 +7,14 @@ def program():
             j += 1
         i += 1
 
-from analyse import smart_trace
+from analyse import smart_trace_all
 from line import Line
 from tree_parser import parse
 
 def test_2d_loop():
     root = parse(program)
-    execution = [
+    execution = [[
+        Line(1, "call"),
         Line(2),
         # i = 0
         Line(3), Line(4),
@@ -33,8 +34,9 @@ def test_2d_loop():
         Line(8),
         # ending the loop
         Line(3)
-    ]
-    assert smart_trace(root.map_lines(), execution) == [
+    ]]
+    filtered, = smart_trace_all(root.map_lines(), execution)
+    assert filtered == [
         Line(2),
         # loop iteration
         Line(3), Line(4),

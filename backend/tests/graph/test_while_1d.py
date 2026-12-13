@@ -12,7 +12,7 @@ def program():
 
     print(f"2s: {twos}, 7s: {sevens}")
 
-from analyse import smart_trace
+from analyse import smart_trace_all
 from graph import generate_graphs
 from line import Line
 from tree_parser import parse
@@ -20,7 +20,8 @@ from tree_parser import parse
 def test_while_1d():
     root = parse(program)
     line_mapping = root.map_lines()
-    execution = [
+    execution = [[
+        Line(1, "call"),
         # top-level
         Line(2), Line(3),
         # loop
@@ -36,8 +37,8 @@ def test_while_1d():
         Line(4),
         # end
         Line(13)
-    ]
-    filtered = smart_trace(line_mapping, execution)
+    ]]
+    filtered, = smart_trace_all(line_mapping, execution)
     graphs = generate_graphs(filtered, line_mapping)
     assert graphs == [
         [Line(3)],

@@ -11,19 +11,20 @@ def program():
         print("a twenty-nine")
     print("the end pal")
 
-from analyse import smart_trace
+from analyse import smart_trace_all
 from line import Line
 from tree_parser import parse
 
 def test_elif_not_taken():
     root = parse(program)
-    execution = [
+    execution = [[
+        Line(1, "call"),
         Line(2),
         # branches
         Line(3), Line(6), Line(8), Line(10),
         Line(12)
-    ]
-    filtered = smart_trace(root.map_lines(), execution)
+    ]]
+    filtered, = smart_trace_all(root.map_lines(), execution)
     assert filtered == [
         Line(2), Line(12)
     ]

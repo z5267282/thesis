@@ -20,11 +20,11 @@ def smart_trace_all(line_mapping : dict[int, Block], lines : list[list[Line]]):
         region, return_ = curr, []
         if last.event == "return":
             region, return_ = curr[:-1], [last]
-        filtered.append(smart_trace(line_mapping, region) + return_)
+        filtered.append(_smart_trace(line_mapping, region) + return_)
     return filtered
 
 
-def smart_trace(
+def _smart_trace(
     line_mapping: dict[int, Block], lines: list[Line]
 ) -> list[Line]:
     """From a list of raw Lines of execution, generate an intelligent
@@ -36,20 +36,20 @@ def smart_trace(
         # we assume that i is the start of a region
         line: Line = lines[i]
         block = line_mapping[line.line_no]
-        region, offset = find_region(lines, block.end, i)
+        region, offset = _find_region(lines, block.end, i)
         match block:
             case CodeBlock():
-                filtered.append(trace_code_block(region))
+                filtered.append(_trace_code_block(region))
             case IfBlock():
-                won, rest = trace_if(region, block)
+                won, rest = _trace_if(region, block)
                 if won is not None:
                     filtered.append(won)
-                    filtered.extend(smart_trace(line_mapping, rest))
+                    filtered.extend(_smart_trace(line_mapping, rest))
             case WhileBlock():
-                top_level_paths: list[list[Line]] = trace_while(region, block)
+                top_level_paths: list[list[Line]] = _trace_while(region, block)
                 seen: list[list[Line]] = []
                 for top_level_path in top_level_paths:
-                    rest = smart_trace(line_mapping, top_level_path[1:])
+                    rest = _smart_trace(line_mapping, top_level_path[1:])
                     # use slice rather than index 0 to support list + operator
                     path = top_level_path[:1] + rest
                     # this relies on Line.__eq__ using the line number only
@@ -58,16 +58,16 @@ def smart_trace(
                         seen.append(path)
             case FunctionBlock(): # pragma no branch
                 # this will only be on the call line
-                call, rest = trace_function_call(region)
+                call, rest = _trace_function_call(region)
                 filtered.append(call)
-                filtered.extend(smart_trace(line_mapping, rest))
+                filtered.extend(_smart_trace(line_mapping, rest))
 
         i = offset
 
     return filtered
 
 
-def find_region(
+def _find_region(
     lines: list[Line], end: int, start: int
 ) -> tuple[list[Line], int]:
     """Return a region and the next line in lines to go to"""
@@ -85,13 +85,13 @@ def find_region(
 # this is a makeshift solution for now
 
 
-def trace_code_block(lines: list[Line]) -> Line:
+def _trace_code_block(lines: list[Line]) -> Line:
     """Return the end of a CodeBlock"""
     last: Line = lines[-1]
     return last
 
 
-def trace_if(
+def _trace_if(
         lines: list[Line], root: IfBlock
 ) -> tuple[None | Line, list[Line]]:
     """Given all lines related to an if statement, filter out the winning
@@ -122,7 +122,7 @@ def trace_if(
     return None, []
 
 
-def trace_while(lines: list[Line], while_: WhileBlock) -> list[list[Line]]:
+def _trace_while(lines: list[Line], while_: WhileBlock) -> list[list[Line]]:
     """Split a while loop region into separate iterations.
     Attach an appropriate Counter object to each Line object with its
     iteration information."""
@@ -153,5 +153,5 @@ def trace_while(lines: list[Line], while_: WhileBlock) -> list[list[Line]]:
     return paths
 
 
-def trace_function_call(lines : list[Line]):
+def _trace_function_call(lines : list[Line]):
     return lines[0], lines[1:]

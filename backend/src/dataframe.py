@@ -37,7 +37,7 @@ class DataFrame:
         path = None if self.start is None else \
             {
                 "start" : self.start,
-                "rest"  : self.transform_rest()
+                "rest"  : self._transform_rest()
             }
 
         variables = [
@@ -65,9 +65,9 @@ class DataFrame:
             "call"     : self.call.to_dict() if self.call else None
         }
     
-    def transform_rest(self):
+    def _transform_rest(self):
         """Manipulate the rest attribute so it is ready for conversion to a dict"""
-        fixed_start : list[int] = self.generate_rest()
+        fixed_start : list[int] = self._generate_rest()
 
         # remove duplicate return values now
         if len(fixed_start) < 2:
@@ -78,7 +78,7 @@ class DataFrame:
         
         return fixed_start
 
-    def generate_rest(self) -> list[int]:
+    def _generate_rest(self) -> list[int]:
         """Generate the remaining path ensuring that it does not start with 0.
         Note, it should have already generated properly from collapse()"""
         # there must always be at least one line in the initial path from

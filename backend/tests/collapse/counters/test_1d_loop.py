@@ -4,7 +4,7 @@ def program():
         print(i)
         i += 1
 
-from analyse import smart_trace
+from analyse import smart_trace_all
 from collapse import collapse
 from helper import get_code_info
 from line import Line
@@ -13,7 +13,8 @@ from tree_parser import parse
 def test_1d_loop():
     root = parse(program)
     line_mapping = root.map_lines()
-    execution = [
+    execution = [[
+        Line(1, "call"),
         Line(2),
         # loop iterations
         Line(3), Line(4), Line(5),
@@ -23,9 +24,9 @@ def test_1d_loop():
         Line(3), Line(4), Line(5),
         # breaking iteration
         Line(3)
-    ]
+    ]]
     # should update the counters
-    filtered = smart_trace(line_mapping, execution)
+    filtered, = smart_trace_all(line_mapping, execution)
     assert filtered == [
         Line(2),
         Line(3), Line(5)
