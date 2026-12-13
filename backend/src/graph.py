@@ -13,7 +13,7 @@ def generate_graphs(
     top_level: list[Line] = []
     whiles: Stack[While] = Stack()
     return [
-        generate_ith_graph(
+        _generate_ith_graph(
             line, line_mapping[line.line_no], top_level, whiles
         ) for line in filtered
     ]
@@ -26,13 +26,13 @@ class While:
     lines: list[Line] = field(default_factory=list)
 
 
-def generate_ith_graph(
+def _generate_ith_graph(
     line: Line, node: Block,
     top_level: list[Line], whiles: Stack[While]
 ) -> list[Line]:
     """Generate the execution graph up to the ith line.
     Return a list of raw line numbers to show in the graph."""
-    result: Callable = lambda: generate_from_state(top_level, whiles)
+    result: Callable = lambda: _generate_from_state(top_level, whiles)
 
     while whiles:
         top = whiles.peek()
@@ -60,7 +60,7 @@ def generate_ith_graph(
     return result()
 
 
-def generate_from_state(
+def _generate_from_state(
     top_level: list[Line], whiles: Stack[While]
 ) -> list[Line]:
     result: list[Line] = deepcopy(top_level)

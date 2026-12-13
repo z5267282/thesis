@@ -19,11 +19,11 @@ def trace_program(program: Callable) -> list[list[Line]]:
     function, represented as a list of Line objects."""
     tracer : Tracer = Tracer(get_code_info(program), program.__code__.co_filename)
 
-    with trace_and_restore(tracer):
+    with _trace_and_restore(tracer):
         program()
 
     lines : list[list[Line]] = tracer.lines
-    fix_states(lines)
+    _fix_states(lines)
     # the last line needs the output after the program ends
     #   - a ramification of this is that the last dataframe's output will be 
     #     the entire raw string of buffered output (as opposed to string-diffed 
@@ -48,14 +48,14 @@ class Tracer:
     # the last traced line, if one exists
     last    : Line | None = None
 
-    def wrapper(self, frame : FrameType, event : str, arg : Any):
+    def _wrapper(self, frame : FrameType, event : str, arg : Any):
         # returning None on a "call" event also disables tracing of that frame
         if frame.f_code.co_filename != self.filename:
             return None
-        self.trace_line(frame, event, arg)
-        return self.wrapper
+        self._trace_line(frame, event, arg)
+        return self._wrapper
 
-    def trace_line(self, frame : FrameType, event : str, _ : Any):
+    def _trace_line(self, frame : FrameType, event : str, _ : Any):
         # when we call a function that indicates we should start a new subsection in tracing
         match event:
             case "line":
@@ -65,7 +65,7 @@ class Tracer:
             case "call":
                 # we should ignore the first run line - this is the call to program()
                 if frame.f_lineno != 1:
-                    add_func_subsection(self.lines, self.curr)
+                    _add_func_subsection(self.lines, self.curr)
                 # need to do stuff for return, but it happens after the line has been registered
             case "return":
                 pass
@@ -80,7 +80,7 @@ class Tracer:
 
         self.printed.prev = self.printed.curr
         self.printed.curr = self.buffer.getvalue()
-        diff: str = string_diff(self.printed.prev, self.printed.curr)
+        diff: str = _string_diff(self.printed.prev, self.printed.curr)
 
         if diff:
             self.output.append(diff)
@@ -93,19 +93,19 @@ class Tracer:
         line : Line = Line(frame.f_lineno, event, variables)
         self.curr.append(line)
         if event == "return":
-            add_func_subsection(self.lines, self.curr)
+            _add_func_subsection(self.lines, self.curr)
         
         self.last = line
 
 
 @contextmanager
-def trace_and_restore(tracer: Tracer):
+def _trace_and_restore(tracer: Tracer):
     """Allow for safe tracing in a with statement. Upon exiting the with, the 
     previous output and tracer is restored."""
     old_trace = sys.gettrace()
     old_stdout = sys.stdout
     sys.stdout = tracer.buffer
-    sys.settrace(tracer.wrapper)
+    sys.settrace(tracer._wrapper)
     try:
         yield
     finally:
@@ -113,7 +113,7 @@ def trace_and_restore(tracer: Tracer):
         sys.stdout = old_stdout
 
 
-def add_func_subsection(lines : list[list[Line]], curr : list[Line]):
+def _add_func_subsection(lines : list[list[Line]], curr : list[Line]):
     """Add a contiguous subsection of a execution within a function.
     This could be:
         - [call, ...]
@@ -124,12 +124,12 @@ def add_func_subsection(lines : list[list[Line]], curr : list[Line]):
     curr.clear()
 
 
-def string_diff(prev: str, curr: str) -> str:
+def _string_diff(prev: str, curr: str) -> str:
     """Given that prev is a prefix of curr, obtain the difference:
     curr - prev"""
     return curr[len(prev):]
 
-def fix_states(lines : list[list[Line]]):
+def _fix_states(lines : list[list[Line]]):
     """Fix the program state recorded in each Line object.
     sys.settrace runs when a line is entered, not left so state lags behind.
     Account for this between function call regions as well."""
@@ -144,9 +144,9 @@ def fix_states(lines : list[list[Line]]):
                 case "return":
                     calls.pop()
                 case "line":
-                    fix_line(curr, calls)
+                    _fix_line(curr, calls)
 
-def fix_line(curr : Line, calls : Stack[list[Line]]):
+def _fix_line(curr : Line, calls : Stack[list[Line]]):
     """Give the state of the current line to the one before"""
     # if there is something inside the singleton list, it is the last run line
     top : list[Line] = calls.peek()

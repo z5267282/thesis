@@ -32,7 +32,7 @@ def generate_dataframes(program: Callable) -> list[DataFrame]:
     program_code = get_code_info(program)
     # we manually take out the pre dataframe (ie. the call to program())
     # so manually genertate it here
-    frames = [ generate_pre_dataframe(program_code, root) ]
+    frames = [ _generate_pre_dataframe(program_code, root) ]
 
     # we manage the current function call we are up to with a stack
     calls : Stack[list[Line]] = Stack()
@@ -49,7 +49,7 @@ def generate_dataframes(program: Callable) -> list[DataFrame]:
         prev_context : list[Line] = calls.peek_peek()
         line_graphs  : list[list[Line]] = generate_graphs(region, line_mapping)
         frames.extend(
-            construct_dataframes(
+            _construct_dataframes(
                 program_code, line_graphs,
                 prev_context, curr_context,
                 root, line_mapping, len(calls), top_level_start
@@ -66,21 +66,21 @@ def generate_dataframes(program: Callable) -> list[DataFrame]:
     # easier to manually make it
     frames.pop()
     frames.append(
-        generate_last(program_code, root, all_lines[-1][-1])
+        _generate_last(program_code, root, all_lines[-1][-1])
     )
 
     return frames 
 
-def generate_pre_dataframe(
+def _generate_pre_dataframe(
     program_code : OrderedDict[int, str], root : BodyBlock,
 ):
     code, lines, path, _ = collapse([], [], program_code, root)
     return DataFrame(
-        code, adjust_lines(lines), None, State({}, curr={}), [], path, None, [], [], None
+        code, _adjust_lines(lines), None, State({}, curr={}), [], path, None, [], [], None
     )
 
 
-def construct_dataframes(
+def _construct_dataframes(
     program_code : OrderedDict[int, str], line_graphs : list[list[Line]],
     prev_context : list[Line], curr_context : list[Line],
     root : BodyBlock, line_mapping : dict[int, Block],
@@ -90,10 +90,10 @@ def construct_dataframes(
     frames    : list[DataFrame] = []
     for graph in line_graphs:
         line_graph = curr_context + graph 
-        dataframe : DataFrame = generate_dataframe(
+        dataframe : DataFrame = _generate_dataframe(
             line_graph, prev_context,
             program_code, root, line_mapping, prev_vars,
-            determine_start(call_stack_size, top_level_start, line_graph)
+            _determine_start(call_stack_size, top_level_start, line_graph)
         )
         frames.append(dataframe)
         prev_vars = dataframe.variables.curr
@@ -101,7 +101,7 @@ def construct_dataframes(
     return frames
 
 
-def generate_dataframe(
+def _generate_dataframe(
     line_graph : list[Line], prev_context : list[Line],
     program_code : OrderedDict[int, str],
     root : BodyBlock, line_mapping : dict[int, Block],
@@ -114,7 +114,7 @@ def generate_dataframe(
     curr_line: int = curr.line_no
     if line_mapping[curr_line].is_conditional():
         evalbox.append(
-            generate_evalbox(program_code[curr_line], curr.variables)
+            _generate_evalbox(program_code[curr_line], curr.variables)
         )
     
     # where the last function call was
@@ -127,12 +127,12 @@ def generate_dataframe(
         call = FunctionCallInfo(src, dst, curr.event == "return")
 
     return DataFrame(
-        code, adjust_lines(lines), indexed[curr_line],
+        code, _adjust_lines(lines), indexed[curr_line],
         State(prev_vars, curr=curr.variables),
         curr.output, path, indexed[start], curr.counters, evalbox, call
     )
 
-def adjust_lines(lines) -> list[str]:
+def _adjust_lines(lines) -> list[str]:
     """Adjust line numbers so they are displayed correctly.
     Collapsed lines should be represented by an empty string.
     Line numbers should start from 1."""
@@ -141,7 +141,7 @@ def adjust_lines(lines) -> list[str]:
         for line in lines
     ]
 
-def generate_evalbox(line : str, variables : dict[str, Any]):
+def _generate_evalbox(line : str, variables : dict[str, Any]):
     """Given a line with a conditional expression, expand it from a mapping
     of variable values."""
     raw_line        : str = get_stripped_line(line)
@@ -149,7 +149,7 @@ def generate_evalbox(line : str, variables : dict[str, Any]):
     expression      : str = re.sub(r":[^:]*$", "", no_control_flow)
     return evaluate(expression, variables)
 
-def determine_start(call_stack_size : int, top_level_start : int, line_graph : list[Line]):
+def _determine_start(call_stack_size : int, top_level_start : int, line_graph : list[Line]):
     """Determine what the raw starting line for the graph should be.
     If there are 2 stack items that means we are in the top level (ie. running program()).
     Otherwise the current graph's first item should have the function call we are up to."""
@@ -158,13 +158,13 @@ def determine_start(call_stack_size : int, top_level_start : int, line_graph : l
 
     return line_graph[0].line_no
 
-def generate_last(
+def _generate_last(
     program_code : OrderedDict[int, str], root : BodyBlock,
     last : Line
 ):
     code, lines, path, _ = collapse([], [], program_code, root)
     return DataFrame(
-        code, adjust_lines(lines), None,
+        code, _adjust_lines(lines), None,
         # last frame should have no changed variables
         State(last.variables, curr=last.variables),
         last.output, path, None, [], [], None
