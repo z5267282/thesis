@@ -32,7 +32,8 @@ def _generate_ith_graph(
 ) -> list[Line]:
     """Generate the execution graph up to the ith line.
     Return a list of raw line numbers to show in the graph."""
-    result: Callable = lambda: _generate_from_state(top_level, whiles)
+    def result():
+        return _generate_from_state(top_level, whiles)
 
     while whiles:
         top = whiles.peek()
