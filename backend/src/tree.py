@@ -44,7 +44,7 @@ class Block():
         Conditional blocks have an expression associated with them"""
         return False
 
-    def pretty_print(self) -> None:  # pragma: no cover
+    def pretty_print(self) -> None: # pragma: no cover
         """A pretty printer for debugging"""
         print(json.dumps(self.to_dict(), indent=2))
 
@@ -81,7 +81,7 @@ class BodyBlock(Block):
         for b in self.body:
             b.show_lines(graph, show)
 
-    def part_of(self, graph: list[int]) -> bool:
+    def _part_of(self, graph: list[int]) -> bool:
         return self.start in graph and graph[-1] != self.start
 
     def add_same_level_block(
@@ -119,7 +119,7 @@ class WhileBlock(ConditionalBlock):
         self, graph: list[int], show: OrderedDict[int, bool]
     ) -> None:
         show[self.start] = True
-        if self.part_of(graph):
+        if self._part_of(graph):
             super().show_lines(graph, show)
 
 
@@ -166,15 +166,15 @@ class IfBlock(ConditionalBlock):
         # recursive order doesn't matter:
         # can find then recurse, or the other way around :)
         show[self.start] = True
-        if self.part_of(graph):
+        if self._part_of(graph):
             super().show_lines(graph, show)
         for e in self.elifs:
             show[e.start] = True
-            if e.part_of(graph):
+            if e._part_of(graph):
                 e.show_lines(graph, show)
         if self.else_ is not None:
             show[self.else_.start] = True
-            if self.else_.part_of(graph):
+            if self.else_._part_of(graph):
                 self.else_.show_lines(graph, show)
 
     def add_elif(self, elif_block: ElifBlock) -> None:
@@ -194,9 +194,9 @@ class IfBlock(ConditionalBlock):
             if line_no == e.start:
                 return e
 
-        return self.within_else(line_no)
+        return self._within_else(line_no)
 
-    def within_else(self, line_no: int) -> ElseBlock | None:
+    def _within_else(self, line_no: int) -> ElseBlock | None:
         """Determine whether a given line number is within an else block.
         Return the else block if within bounds, otherwise None."""
         if self.else_ is None:
@@ -215,5 +215,5 @@ class FunctionBlock(BodyBlock):
     
     def show_lines(self, graph : list[int], show : OrderedDict[int, bool]):
         show[self.start] = True
-        if self.part_of(graph):
+        if self._part_of(graph):
             super().show_lines(graph, show)

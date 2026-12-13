@@ -16,31 +16,31 @@ def parse(program: Callable) -> BodyBlock:
     code = iter(raw_code.items())
     stack: Stack[BodyBlock] = Stack()
 
-    root, prev_indent = iterate_until_and_parse_first_line(code, stack)
+    root, prev_indent = _iterate_until_and__parse_first_line(code, stack)
 
     for line_no, line_contents in code:
         line = helper.get_stripped_line(line_contents)
         indent_level = helper.num_leading_whitespace(line_contents)
 
-        if is_skipable(line):
+        if _is_skipable(line):
             continue
 
         top = stack.peek()
-        block = parse_line(line, line_no, indent_level)
+        block = _parse_line(line, line_no, indent_level)
         if indent_level == prev_indent:
-            parse_same_level_block(block, line_no, top, stack)
+            _parse_same_level_block(block, line_no, top, stack)
         elif indent_level > prev_indent:
-            parse_indented_block(block, top, stack)
+            _parse_indented_block(block, top, stack)
         else:
-            parse_unindented_block(block, line_no, indent_level, top, stack)
+            _parse_unindented_block(block, line_no, indent_level, top, stack)
         prev_indent = indent_level
 
-    last: int = calculate_last_line(raw_code)
-    parse_last_line(last, stack)
+    last: int = _calculate_last_line(raw_code)
+    _parse_last_line(last, stack)
     return root
 
 
-def iterate_until_and_parse_first_line(
+def _iterate_until_and__parse_first_line(
         code: Iterator[tuple[int, str]], stack: Stack[BodyBlock]) -> tuple[BodyBlock, int]:
     """Takes the given code and iterates until the first line. Return the root
     BodyBlock and the first previous indentation value."""
@@ -48,12 +48,12 @@ def iterate_until_and_parse_first_line(
         line = helper.get_stripped_line(line_contents)
         indent_level = helper.num_leading_whitespace(line_contents)
 
-        if is_skipable(line):
+        if _is_skipable(line):
             continue
 
         # now we have reached the first line
         prev_indent = indent_level
-        root = parse_first_line(line, line_no, indent_level, stack)
+        root = _parse_first_line(line, line_no, indent_level, stack)
         return root, prev_indent
 
     # this is a sign we could not run anything in the program
@@ -68,12 +68,12 @@ class NoCodeRunInProgramError(Exception):  # pragma: no cover
         super().__init__("there was no runnable code in the program")
 
 
-def parse_first_line(
+def _parse_first_line(
     line: str, line_no: int, indent_level: int, stack: Stack[BodyBlock]
 ) -> BodyBlock:
     """Parse the first line in the program.
     Return the root of the tree and a stack with it."""
-    first_block: Block = parse_line(line, line_no, indent_level)
+    first_block: Block = _parse_line(line, line_no, indent_level)
     root: BodyBlock = BodyBlock(line_no, indent_level)
     stack.push(root)
     if isinstance(first_block, (IfBlock, WhileBlock, FunctionBlock)):
@@ -85,7 +85,7 @@ def parse_first_line(
     return root
 
 
-def parse_line(line: str, line_no: int,
+def _parse_line(line: str, line_no: int,
                indent_level: int) -> CodeBlock | BodyBlock:
     if line.startswith("if"):
         return IfBlock(line_no, indent_level)
@@ -96,26 +96,26 @@ def parse_line(line: str, line_no: int,
     if line.startswith("else"):
         return ElseBlock(line_no, indent_level)
     if line.startswith("def"):
-        return FunctionBlock(line_no, indent_level, extract_function_name(line))
+        return FunctionBlock(line_no, indent_level, _extract_function_name(line))
     return CodeBlock(line_no, indent_level)
 
 class FunctionSyntaxError(Exception): # pragma: no cover
     def __init__(self):
         super().__init__("function was not defined with correct syntax")
 
-def extract_function_name(line : str):
+def _extract_function_name(line : str):
     if lookup := re.search(r"def\s*([a-zA-Z_][a-zA-Z0-9_]*)\s*\(", line):
         return lookup.group(1)
 
     # we assume syntax is correct for handling functions
     raise FunctionSyntaxError() # pragma: no cover
 
-def is_skipable(line : str):
+def _is_skipable(line : str):
     """check whether a line stripped of leading spaces is a comment or blank."""
     return line == "" or line.startswith("#")
 
 
-def parse_same_level_block(
+def _parse_same_level_block(
     block: CodeBlock | BodyBlock, line_no: int, top: BodyBlock,
     stack: Stack[BodyBlock]
 ) -> None:
@@ -134,13 +134,13 @@ def parse_same_level_block(
     # impossible to get to this line
 
 
-def parse_indented_block(
+def _parse_indented_block(
     block: CodeBlock | BodyBlock, top: BodyBlock, stack: Stack[BodyBlock]
 ) -> None:
-    handle_stack_indentation_change(block, top, stack)
+    _handle_stack_indentation_change(block, top, stack)
 
 
-def handle_stack_indentation_change(
+def _handle_stack_indentation_change(
     block: CodeBlock | BodyBlock, top: BodyBlock, stack: Stack[BodyBlock]
 ) -> None:
     """Manage a new Block on the stack when indentation changes.
@@ -153,29 +153,29 @@ def handle_stack_indentation_change(
     top.add_same_level_block(block)
 
 
-def parse_unindented_block(
+def _parse_unindented_block(
     block: CodeBlock | BodyBlock, line_no: int, indent_level: int,
     top: BodyBlock, stack: Stack[BodyBlock],
 ) -> None:
     prev: int = line_no - 1
     top.end_code_block(prev)
-    top = unwind_indentations(top, stack, indent_level, prev)
+    top = _unwind_indentations(top, stack, indent_level, prev)
 
-    if isinstance(block, BodyBlock) and is_branch(block):
+    if isinstance(block, BodyBlock) and _is_branch(block):
         # we can cast because we know at runtime that the top must be an
         # IfBlock if we receive one of its branches
-        add_branch(
+        _add_branch(
             cast(
                 ElifBlock | ElseBlock, block), prev, cast(
                 IfBlock, top), stack)
     else:
-        top_is_branch: bool = is_branch(top)
-        if isinstance(top, IfBlock) or top_is_branch:
-            top = end_conditional(
+        top__is_branch: bool = _is_branch(top)
+        if isinstance(top, IfBlock) or top__is_branch:
+            top = _end_conditional(
                 cast(
                     IfBlock | ElifBlock | ElseBlock,
                     top),
-                top_is_branch,
+                top__is_branch,
                 prev,
                 stack)
         # this is the only other choice
@@ -183,10 +183,10 @@ def parse_unindented_block(
         elif isinstance(top, (WhileBlock, FunctionBlock)): # pragma: no cover
             top.end = prev
             top = stack.pop_peek()
-        handle_stack_indentation_change(block, top, stack)
+        _handle_stack_indentation_change(block, top, stack)
 
 
-def unwind_indentations(
+def _unwind_indentations(
     top: BodyBlock, stack: Stack[BodyBlock],
     indent_level: int, prev: int
 ) -> BodyBlock:
@@ -200,12 +200,12 @@ def unwind_indentations(
     return top
 
 
-def is_branch(block: BodyBlock) -> bool:
+def _is_branch(block: BodyBlock) -> bool:
     """Check whether a BodyBlock is a branch of a parent if."""
     return isinstance(block, (ElifBlock, ElseBlock))
 
 
-def add_branch(
+def _add_branch(
     block: ElifBlock | ElseBlock, prev: int,
     top: IfBlock, stack: Stack[BodyBlock]
 ) -> None:
@@ -217,14 +217,14 @@ def add_branch(
         # we can cast because we know at runtime that the top must be an
         # IfBlock if we receive one of its branches
         top = cast(IfBlock, stack.pop_peek())
-    add_branch: Callable = \
+    _add_branch: Callable = \
         top.add_elif if isinstance(block, ElifBlock) else top.add_else
-    add_branch(block)
+    _add_branch(block)
     stack.push(block)
 
 
-def end_conditional(
-    top: IfBlock | ElifBlock | ElseBlock, top_is_branch: bool,
+def _end_conditional(
+    top: IfBlock | ElifBlock | ElseBlock, top__is_branch: bool,
     prev: int, stack: Stack[BodyBlock]
 ) -> IfBlock | ElifBlock | ElseBlock:
     """End an entire parent if block stored near the top of the stack.
@@ -238,18 +238,18 @@ def end_conditional(
     top.end = prev
     top = cast(IfBlock | ElifBlock | ElseBlock, stack.pop_peek())
     # if the top was an elif or else, then the entire conditional must be ended
-    if top_is_branch:
+    if top__is_branch:
         top.end = prev
         top = cast(IfBlock | ElifBlock | ElseBlock, stack.pop_peek())
     # there were reference issues when the top wasn't being returned
     return top
 
 
-def calculate_last_line(code: OrderedDict[int, str]) -> int:
+def _calculate_last_line(code: OrderedDict[int, str]) -> int:
     return next(reversed(code))
 
 
-def parse_last_line(last: int, stack: Stack[BodyBlock]) -> None:
+def _parse_last_line(last: int, stack: Stack[BodyBlock]) -> None:
     top: BodyBlock = stack.peek()
     top.end_code_block(last)
     while not stack.empty():
