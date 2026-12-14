@@ -3,10 +3,16 @@
 # Locally install the focus tracker tool.
 # This script will create a Python virtual environment in .venv .
 
+if ! python3 -c 'import sys; sys.exit(sys.version_info < (3, 13))'
+then
+    echo "Python 3.13 or newer is required, but python3 is version $(python3 -V)"
+    exit 1
+fi
+
 [ -f src/program.py ] && rm src/program.py
 touch src/program.py
 [ -d .venv ] && rm -r .venv
-python3.13 -m venv .venv
+python3 -m venv .venv
 # source the activate script to enter the venv and install necessary packages
 # venv must be sourced as per the venv PyDoc guide: https://docs.python.org/3/library/venv.html#how-venvs-work
 . .venv/bin/activate
