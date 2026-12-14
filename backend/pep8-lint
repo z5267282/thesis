@@ -3,16 +3,19 @@
 # usage: ./pep8-lint [ -[c]heck linting ]
 
 . .venv/bin/activate
-
-# use this method to avoid storing $? because this has led to problems in the past
-success=no
+trap 'deactivate' EXIT
 
 if [ "$1" = '-c' ]
 then
-    autopep8 --diff -r src --aggressive && success=yes
+    autopep8 --diff -r src --aggressive --exit-code && echo 'no linting needed :)'
 else
-    autopep8 -i -r src --aggressive && success=yes
+    # autopep8 doesn't have a way to show the changes made after in-place editing
+    # # it is expected that dry mode was run first (i.e. ./pep8-lint -c)
+    if autopep8 -i -r src --aggressive --exit-code
+    then
+        echo 'no linting needed :)'
+    else
+        echo 'linting was done'
+        exit 1
+    fi
 fi
-
-deactivate
-[ $success = yes ]
