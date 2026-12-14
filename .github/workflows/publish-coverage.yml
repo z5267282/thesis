@@ -1,0 +1,72 @@
+name: Publish Coverage Badge
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "backend/**"
+      - ".github/workflows/publish-coverage.yml"
+  workflow_dispatch: # allow manually republishing the badge
+
+jobs:
+  build-site:
+    name: "Build coverage badge and report"
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python version
+        uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+
+      - name: Set up dependencies
+        run: ./setup
+
+      # this should always pass if the PR checks work: coverage is checked there
+      # main is protected so the only way to push to it is to make a PR and pass the checks
+      - name: Run tests with coverage
+        run: |
+          ./cov -n # run coverage without running execute tests
+          python coverage/check_coverage.py
+
+      - name: Build coverage badge and report site
+        run: |
+          # store all static in _site folder of GitHub Action
+          mkdir -p ../_site
+          python coverage/create_badge.py ../_site/coverage-badge.svg
+          # _site becomes the root of the GitHub page and then the badge and report are accessible from there
+          # note you can't visit the page directly: https://z5267282.github.io/thesis/ because there's no index.html
+          cp -r coverage/htmlcov ../_site/htmlcov
+
+      # uses: steps run from the repo root, so this is the same folder as ../_site
+      - name: Upload site artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy-badge:
+    name: "Publish coverage badge and report to GitHub Pages"
+    needs: build-site
+    # manual runs can pick any branch: only ever publish main
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

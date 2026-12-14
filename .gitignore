@@ -19,3 +19,8 @@ backend/gen-dataframe/generated*
 
 # Local Netlify folder
 .netlify
+
+# generated coverage badge and Pages site (published by CI, never committed)
+backend/coverage-badge.svg
+backend/coverage/coverage-badge.svg
+_site
