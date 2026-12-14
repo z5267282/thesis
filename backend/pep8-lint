@@ -3,6 +3,7 @@
 # usage: ./pep8-lint [ -[c]heck linting ]
 
 . .venv/bin/activate
+# leave virtual env regardless when this script exits
 trap 'deactivate' EXIT
 
 if [ "$1" = '-c' ]
@@ -16,6 +17,8 @@ else
         echo 'no linting needed :)'
     else
         echo 'linting was done'
+        echo 'if this was a mistake, run this command from the root to restore changed files'
+        echo '    git diff --name-only backend/src | xargs git restor'
         exit 1
     fi
 fi
