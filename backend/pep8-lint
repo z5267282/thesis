@@ -18,7 +18,8 @@ else
     else
         echo 'linting was done'
         echo 'if this was a mistake, run this command from the root to restore changed files'
-        echo '    git diff --name-only backend/src | xargs git restor'
+        echo ''
+        echo '    git diff --name-only backend/src | xargs git restore'
         exit 1
     fi
 fi
